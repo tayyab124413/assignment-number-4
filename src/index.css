@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* =========================================================
+   TAILWIND DARK MODE — uses class strategy (.dark on <html>)
+========================================================= */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================================================
+   BODY & ROOT STYLING
+========================================================= */
+body {
+  @apply font-[Inter,sans-serif] m-0 p-0 min-h-screen flex flex-col bg-gray-50 text-gray-900 transition-colors duration-300;
+}
+
+#root {
+  @apply flex flex-col min-h-screen;
+}
+
+/* =========================================================
+   DARK THEME OVERRIDES
+========================================================= */
+.dark body {
+  @apply bg-gray-900 text-gray-100;
+}
+
+.dark #root {
+  @apply bg-gray-900;
+}
+
+/* =========================================================
+   CUSTOM ANIMATIONS (Tailwind utility helpers)
+   Allowed here as they extend Tailwind's animation system
+========================================================= */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in   { animation: fadeInUp 0.6s ease both; }
+.fade-in-2 { animation: fadeInUp 0.6s 0.1s ease both; }
+.fade-in-3 { animation: fadeInUp 0.6s 0.2s ease both; }
